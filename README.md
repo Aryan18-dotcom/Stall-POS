@@ -4,9 +4,9 @@ Offline-first stall POS packaged as an Android app. The app keeps the existing H
 
 ## WhatsApp and PDF sharing
 
-On Android, **WhatsApp + PDF** tries to open a direct chat for the entered number—including unsaved numbers—with the PDF attached and order details as the caption. This uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across WhatsApp versions; the recipient still has to confirm sending. WhatsApp may ignore text captions on PDF attachments. Use **Send text** to open the same direct chat with the greeting and order details prefilled as a separate message.
+On Android, the Bill ready **Ebill + Caption** and Orders **Send PDF + Caption** actions pass the PDF and message together in one share intent and try to open a direct chat for the entered number—including unsaved numbers. This uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across WhatsApp versions. WhatsApp may ignore or separate text captions on PDF documents; Android intents cannot guarantee WhatsApp will combine them into one message. If direct routing is unavailable, the fallback chooser keeps the PDF and message in the same share request rather than opening a separate text chat.
 
-In Orders, **Send PDF + caption** includes the greeting and order summary; **PDF only** omits the caption. **Send text** opens the direct chat with only the prefilled order details. WhatsApp may ignore captions on PDFs, so use **Send text** if the caption does not appear. In a standard browser/PWA, WhatsApp direct routing with a file is unavailable; use the text action for a direct chat and the browser share sheet or download for the PDF.
+The Bill ready dialog and Orders page use the same **Send PDF + Caption** action. Orders also supports editing and deleting saved orders. Excel exports open Android's save-location picker; standard browsers use their file-save picker when available, otherwise the browser download behavior.
 
 ## Build APK from your phone using GitHub Actions
 
@@ -28,13 +28,14 @@ After the project is pushed, go to Actions → **Publish APK to GitHub Releases*
 
 - Orders and settings are stored in this app's local WebView IndexedDB. They do not sync to other devices.
 - Use the in-app backup feature daily and copy the JSON backup to Drive or another safe location.
-- Confirm UPI payment in your UPI app before marking an order paid.
+- Confirm UPI payment in your UPI app before changing an order's payment status.
+- Excel exports and backups use Android's system save-location picker. A standard browser/PWA uses its file-save picker when available or its normal download behavior.
 - The native PDF share bridge works on Android. A standard browser/PWA still uses its browser share/download fallback.
 
 ## Project
 
 - `app/src/main/assets/www/` — POS web app and bundled assets
-- `app/src/main/java/.../MainActivity.java` — Android WebView and PDF/WhatsApp bridge
+- `app/src/main/java/.../MainActivity.java` — Android WebView, PDF/WhatsApp bridge, and save-location picker
 - `app/src/main/res/xml/file_paths.xml` — secure FileProvider cache path
 - `.github/workflows/build-apk.yml` — builds downloadable APK artifact
 - `.github/workflows/release-apk.yml` — builds and attaches APK to a GitHub Release

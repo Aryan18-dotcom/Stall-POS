@@ -12,19 +12,40 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
     private WebViewAssetLoader assetLoader;
+    private ActivityResultLauncher<Intent> createDocumentLauncher;
+    private byte[] pendingFileBytes;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        createDocumentLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            byte[] bytes = pendingFileBytes;
+            pendingFileBytes = null;
+            if (result.getResultCode() != RESULT_OK || result.getData() == null || result.getData().getData() == null) return;
+            if (bytes == null) {
+                Toast.makeText(this, "No file is waiting to be saved.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            try (OutputStream out = getContentResolver().openOutputStream(result.getData().getData(), "w")) {
+                if (out == null) throw new Exception("Cannot open the selected location");
+                out.write(bytes);
+                Toast.makeText(this, "File saved.", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Could not save file: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
         webView = new WebView(this);
         setContentView(webView);
         webView.getSettings().setJavaScriptEnabled(true);
@@ -56,6 +77,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class AndroidBridge {
+        @JavascriptInterface public void saveFile(String filename, String base64, String mimeType) {
+            try {
+                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                runOnUiThread(() -> {
+                    if (pendingFileBytes != null) {
+                        Toast.makeText(MainActivity.this, "Finish the current save first.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    pendingFileBytes = bytes;
+                    Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    create.addCategory(Intent.CATEGORY_OPENABLE);
+                    create.setType(mimeType == null || mimeType.trim().isEmpty() ? "application/octet-stream" : mimeType);
+                    create.putExtra(Intent.EXTRA_TITLE, filename == null || filename.isEmpty() ? "Export" : filename.replaceAll("[^A-Za-z0-9._-]", "_"));
+                    try {
+                        createDocumentLauncher.launch(create);
+                    } catch (Exception e) {
+                        pendingFileBytes = null;
+                        Toast.makeText(MainActivity.this, "Could not open save location: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not prepare file: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        }
+
         private Uri savePdf(String filename, String base64) throws Exception {
             byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
             File dir = new File(getCacheDir(), "shared-pdfs");
@@ -110,12 +156,8 @@ public class MainActivity extends AppCompatActivity {
                     try {
                         startActivity(send);
                     } catch (ActivityNotFoundException e) {
-                        if (message != null && !message.trim().isEmpty()) {
-                            Toast.makeText(MainActivity.this, "PDF direct sharing is unavailable; opening the text order chat instead.", Toast.LENGTH_LONG).show();
-                            openWhatsApp(phone, message);
-                        } else {
-                            startActivity(Intent.createChooser(pdfShareIntent(uri, message), "Share bill PDF"));
-                        }
+                        Toast.makeText(MainActivity.this, "Direct WhatsApp sharing is unavailable; choose a sharing app for the PDF and caption.", Toast.LENGTH_LONG).show();
+                        startActivity(Intent.createChooser(pdfShareIntent(uri, message), "Share bill PDF and caption"));
                     }
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "Could not share PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();

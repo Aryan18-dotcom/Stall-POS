@@ -21,11 +21,10 @@ Then visit `http://localhost:8080`.
 
 ## First-time setup
 
-1. Open **Setup**.
-2. Set your brand name, UPI ID, UPI payee name, contact, address, bill prefix and colors.
-3. Add/edit your actual ladoo products, unit and selling price. The sample products are editable starter examples—replace them with your real menu/prices before selling.
-4. Save settings.
-5. Test a small order and verify the QR shows the correct payee and amount. Do not use a real payment until the UPI ID is verified.
+1. Open **Settings** and set the brand name, UPI ID, UPI payer name, and contact phone.
+2. Open **Menu** to add your products. Each product can have multiple units, with a price and optional stock count for each unit. The sample products are editable starter examples—replace them with your real menu/prices before selling.
+3. Use **Download full backup** in Settings to save a copy of your local data.
+4. Test a small order and verify the QR shows the correct payee and amount. Do not use a real payment until the UPI ID is verified.
 
 ## Checkout
 
@@ -33,19 +32,21 @@ Then visit `http://localhost:8080`.
 - Enter a discount or directly adjust the final payable amount.
 - Enter the customer's name and, when sharing via WhatsApp, their mobile number.
 - Select Cash or UPI QR.
+- Use **Back to POS** before continuing to return to the cart and correct the selected items.
 - For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
 - The order is saved before sharing. Cash checkout lets you select the payment status; UPI status is confirmed in the QR step.
-- On Android, **WhatsApp + PDF** tries to open a direct chat for the entered number, including unsaved numbers, with the PDF attached and order details as the caption. It uses WhatsApp's undocumented `jid` intent extra, so behavior may vary by WhatsApp version; the user must confirm sending. WhatsApp may omit text captions on PDFs; use **Send text** to send the greeting and order details separately.
-- In Orders, **Send PDF + caption** includes the greeting and order summary; **PDF only** omits the caption. **Send text** opens the direct chat with only the order details. WhatsApp may omit text captions on PDFs.
+- On Android, **Ebill + Caption** in Bill ready and **Send PDF + Caption** in Orders pass the PDF and message together in one share intent and try to open a direct chat for the entered number, including unsaved numbers. They use WhatsApp's undocumented `jid` intent extra, so behavior may vary by WhatsApp version. WhatsApp may ignore or separate text captions on PDF documents; Android intents cannot guarantee that WhatsApp combines them. If direct routing is unavailable, the fallback chooser keeps both in the same share request. Use **Send Greetings** only when you intentionally want a separate text message.
+- Bill ready and Orders use the same **Send PDF + Caption** action. WhatsApp may omit text captions on PDFs.
 
 In a standard browser/PWA, direct WhatsApp routing with a file is unavailable: the WhatsApp action opens a text-only order chat, while PDF sharing uses the browser share sheet or downloads the file.
 
 ## Orders and reports
 
 - Orders are searchable by bill, customer and phone, and filterable by date.
-- **WhatsApp + PDF** sends the bill and attempts its caption; **Send text** sends the greeting and order details separately; **PDF only** shares just the bill.
-- Pending payments can be marked paid from the order list.
+- Orders can be edited or deleted; deleting an order restores its tracked stock.
+- **Send PDF + Caption** sends the bill and attempts its caption, using the same action as the Bill ready dialog.
 - Export selected day or all sales to a genuine `.xlsx` workbook with **Orders**, **Items**, and **Daily Summary** sheets.
+- Android opens a system picker to choose where to save exported files. Browsers use a save picker when available, otherwise the browser's normal download behavior.
 - The daily summary separates paid cash, paid UPI and pending amounts.
 - Customer list includes purchase count and history.
 
@@ -55,7 +56,7 @@ All configuration, products, orders and customers are saved in IndexedDB in the 
 
 At the end of each day:
 
-1. Click **Download full backup** in Setup and keep the JSON file safely.
+1. Click **Download full backup** in Settings and keep the JSON file safely.
 2. Export the day's Excel report.
 3. Keep the same device and browser profile for the entire stall.
 
