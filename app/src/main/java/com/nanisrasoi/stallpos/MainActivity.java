@@ -56,27 +56,67 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public class AndroidBridge {
+        private Uri savePdf(String filename, String base64) throws Exception {
+            byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+            File dir = new File(getCacheDir(), "shared-pdfs");
+            if (!dir.exists() && !dir.mkdirs()) throw new Exception("Cannot create PDF cache");
+            String safeName = filename.replaceAll("[^A-Za-z0-9._-]", "_");
+            File pdf = new File(dir, safeName);
+            try (FileOutputStream out = new FileOutputStream(pdf)) { out.write(bytes); }
+            return FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", pdf);
+        }
+
+        private Intent pdfShareIntent(Uri uri, String message) {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/pdf");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            if (message != null && !message.trim().isEmpty()) send.putExtra(Intent.EXTRA_TEXT, message);
+            send.putExtra(Intent.EXTRA_SUBJECT, "Nani's Rasoi bill");
+            send.setClipData(ClipData.newUri(getContentResolver(), "PDF bill", uri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            return send;
+        }
+
+        private String whatsAppJid(String phone) {
+            String digits = phone == null ? "" : phone.replaceAll("\\D", "");
+            if (digits.length() == 10) digits = "91" + digits;
+            else if (digits.length() == 11 && digits.startsWith("0")) digits = "91" + digits.substring(1);
+            if (digits.length() < 10 || digits.length() > 15) throw new IllegalArgumentException("Invalid WhatsApp number");
+            return digits + "@s.whatsapp.net";
+        }
+
         @JavascriptInterface public void sharePdf(String filename, String base64, String message) {
             runOnUiThread(() -> {
                 try {
-                    byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
-                    File dir = new File(getCacheDir(), "shared-pdfs");
-                    if (!dir.exists() && !dir.mkdirs()) throw new Exception("Cannot create PDF cache");
-                    String safeName = filename.replaceAll("[^A-Za-z0-9._-]", "_");
-                    File pdf = new File(dir, safeName);
-                    try (FileOutputStream out = new FileOutputStream(pdf)) { out.write(bytes); }
-                    Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", pdf);
-                    Intent send = new Intent(Intent.ACTION_SEND);
-                    send.setType("application/pdf");
-                    send.putExtra(Intent.EXTRA_STREAM, uri);
-                    if (message != null && !message.trim().isEmpty()) send.putExtra(Intent.EXTRA_TEXT, message);
-                    send.putExtra(Intent.EXTRA_SUBJECT, "Nani's Rasoi bill");
-                    send.setClipData(ClipData.newUri(getContentResolver(), "PDF bill", uri));
-                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    Uri uri = savePdf(filename, base64);
+                    Intent send = pdfShareIntent(uri, message);
                     String chooserTitle = message == null || message.trim().isEmpty()
                             ? "Share bill PDF"
                             : "Share bill PDF and message";
                     startActivity(Intent.createChooser(send, chooserTitle));
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Could not share PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface public void sharePdfToWhatsApp(String filename, String base64, String message, String phone) {
+            runOnUiThread(() -> {
+                try {
+                    Uri uri = savePdf(filename, base64);
+                    Intent send = pdfShareIntent(uri, message);
+                    send.setPackage("com.whatsapp");
+                    send.putExtra("jid", whatsAppJid(phone));
+                    try {
+                        startActivity(send);
+                    } catch (ActivityNotFoundException e) {
+                        if (message != null && !message.trim().isEmpty()) {
+                            Toast.makeText(MainActivity.this, "PDF direct sharing is unavailable; opening the text order chat instead.", Toast.LENGTH_LONG).show();
+                            openWhatsApp(phone, message);
+                        } else {
+                            startActivity(Intent.createChooser(pdfShareIntent(uri, message), "Share bill PDF"));
+                        }
+                    }
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "Could not share PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 }

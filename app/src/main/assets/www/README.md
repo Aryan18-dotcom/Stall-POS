@@ -35,15 +35,15 @@ Then visit `http://localhost:8080`.
 - Select Cash or UPI QR.
 - For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
 - The order is saved before sharing. Cash checkout lets you select the payment status; UPI status is confirmed in the QR step.
-- **WhatsApp order details** opens a direct chat for the entered number, including numbers not saved in contacts, with a prefilled text-only order summary.
-- Use **Send PDF** in Orders to share only the bill PDF through Android's share sheet. Choose WhatsApp and the chat there.
+- On Android, **WhatsApp + PDF** tries to open a direct chat for the entered number, including unsaved numbers, with the PDF attached and order details as the caption. It uses WhatsApp's undocumented `jid` intent extra, so behavior may vary by WhatsApp version; the user must confirm sending. If the attachment intent cannot launch, the app opens the text-only order chat instead.
+- **Send PDF** in Orders uses the same direct routing but shares only the PDF, with no caption. If direct routing is unavailable, Android shows the share chooser.
 
-WhatsApp does not expose a supported way to open an unsaved number's direct chat and attach a local PDF in the same action. In a standard browser/PWA, use the file share option when available or download the PDF and attach it manually.
+In a standard browser/PWA, direct WhatsApp routing with a file is unavailable: the WhatsApp action opens a text-only order chat, while PDF sharing uses the browser share sheet or downloads the file.
 
 ## Orders and reports
 
 - Orders are searchable by bill, customer and phone, and filterable by date.
-- **WhatsApp** sends the order details as text; **Send PDF** shares the bill without a message.
+- **WhatsApp + PDF** sends the bill and order details; **Send PDF** shares only the bill, without a message.
 - Pending payments can be marked paid from the order list.
 - Export selected day or all sales to a genuine `.xlsx` workbook with **Orders**, **Items**, and **Daily Summary** sheets.
 - The daily summary separates paid cash, paid UPI and pending amounts.
