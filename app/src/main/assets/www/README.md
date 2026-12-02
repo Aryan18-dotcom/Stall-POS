@@ -31,12 +31,13 @@ Then visit `http://localhost:8080`.
 
 - Tap products to add them to the cart; adjust quantities.
 - Enter a discount or directly adjust the final payable amount.
-- Enter customer name and mobile number.
+- Enter the customer's name and, when sharing via WhatsApp, their mobile number.
 - Select Cash or UPI QR.
 - For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
-- The order is saved before sharing. Generate/open the PDF, share it, or open WhatsApp with the customer and a prefilled message.
+- The order is saved before sharing. Cash checkout lets you select the payment status; UPI status is confirmed in the QR step.
+- **WhatsApp + PDF** shares the generated bill PDF and formatted message through Android's native share sheet. Choose WhatsApp and the customer/chat, then confirm sending.
 
-WhatsApp's `wa.me` link does not allow a website to silently attach a local PDF. Use **Share PDF** (native file share on supported browsers) or download the PDF and attach it in WhatsApp. The customer may need to be selected in the share sheet.
+WhatsApp's direct-chat link cannot automatically attach a local PDF. In a standard browser/PWA, use the file share option when available, or download the PDF and attach it manually.
 
 ## Orders and reports
 

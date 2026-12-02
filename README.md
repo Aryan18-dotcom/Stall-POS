@@ -4,9 +4,9 @@ Offline-first stall POS packaged as an Android app. The app keeps the existing H
 
 ## PDF attachment sharing
 
-On Android, the **Share PDF** action now generates the bill PDF and passes the real PDF file plus the generated order message to Android's native share sheet. Choose WhatsApp, select the customer/chat, and tap Send. The file is attached to the message. Android/WhatsApp still requires the user to choose the recipient and confirm sending; the app does not send messages automatically.
+On Android, **WhatsApp + PDF** generates the bill as a PDF and passes the file and formatted order message to Android's native share sheet. Choose WhatsApp, select the customer/chat, and tap Send. Android/WhatsApp still requires the user to choose the recipient and confirm sending; the app does not send messages automatically. **Share PDF** opens the general share sheet with the same PDF attachment.
 
-The **Open WhatsApp** action opens the customer's chat with a prefilled text message, but WhatsApp's direct-chat URL cannot attach a local PDF. Use **Share PDF** when you want the bill attached.
+A direct WhatsApp chat link cannot attach a local PDF. In a standard browser/PWA, use the file share option when available, or download the PDF and attach it in WhatsApp.
 
 ## Build APK from your phone using GitHub Actions
 
