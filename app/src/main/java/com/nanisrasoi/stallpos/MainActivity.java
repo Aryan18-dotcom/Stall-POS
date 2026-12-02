@@ -69,11 +69,14 @@ public class MainActivity extends AppCompatActivity {
                     Intent send = new Intent(Intent.ACTION_SEND);
                     send.setType("application/pdf");
                     send.putExtra(Intent.EXTRA_STREAM, uri);
-                    send.putExtra(Intent.EXTRA_TEXT, message);
+                    if (message != null && !message.trim().isEmpty()) send.putExtra(Intent.EXTRA_TEXT, message);
                     send.putExtra(Intent.EXTRA_SUBJECT, "Nani's Rasoi bill");
                     send.setClipData(ClipData.newUri(getContentResolver(), "PDF bill", uri));
                     send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(send, "Share bill PDF and message"));
+                    String chooserTitle = message == null || message.trim().isEmpty()
+                            ? "Share bill PDF"
+                            : "Share bill PDF and message";
+                    startActivity(Intent.createChooser(send, chooserTitle));
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "Could not share PDF: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 }

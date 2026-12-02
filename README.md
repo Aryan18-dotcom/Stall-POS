@@ -2,11 +2,11 @@
 
 Offline-first stall POS packaged as an Android app. The app keeps the existing HTML/CSS/JS POS in a WebView using the Android app-assets HTTPS origin, so IndexedDB data is stored on the phone. No server or account is required for local billing.
 
-## PDF attachment sharing
+## WhatsApp and PDF sharing
 
-On Android, **WhatsApp + PDF** generates the bill as a PDF and passes the file and formatted order message to Android's native share sheet. Choose WhatsApp, select the customer/chat, and tap Send. Android/WhatsApp still requires the user to choose the recipient and confirm sending; the app does not send messages automatically. **Share PDF** opens the general share sheet with the same PDF attachment.
+**WhatsApp order details** opens a direct chat using the customer's entered phone number, even if it is not saved in the phone's contacts, and prefills a text-only order summary. A direct WhatsApp chat link cannot attach a local PDF.
 
-A direct WhatsApp chat link cannot attach a local PDF. In a standard browser/PWA, use the file share option when available, or download the PDF and attach it in WhatsApp.
+Use **Send PDF** in Orders to share only the bill PDF through Android's share sheet, then choose WhatsApp and the chat. Android does not provide a supported way to preselect an unsaved phone number and attach a file in the same action. In a standard browser/PWA, the PDF is shared when supported or downloaded for manual attachment.
 
 ## Build APK from your phone using GitHub Actions
 

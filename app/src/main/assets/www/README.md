@@ -35,13 +35,15 @@ Then visit `http://localhost:8080`.
 - Select Cash or UPI QR.
 - For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
 - The order is saved before sharing. Cash checkout lets you select the payment status; UPI status is confirmed in the QR step.
-- **WhatsApp + PDF** shares the generated bill PDF and formatted message through Android's native share sheet. Choose WhatsApp and the customer/chat, then confirm sending.
+- **WhatsApp order details** opens a direct chat for the entered number, including numbers not saved in contacts, with a prefilled text-only order summary.
+- Use **Send PDF** in Orders to share only the bill PDF through Android's share sheet. Choose WhatsApp and the chat there.
 
-WhatsApp's direct-chat link cannot automatically attach a local PDF. In a standard browser/PWA, use the file share option when available, or download the PDF and attach it manually.
+WhatsApp does not expose a supported way to open an unsaved number's direct chat and attach a local PDF in the same action. In a standard browser/PWA, use the file share option when available or download the PDF and attach it manually.
 
 ## Orders and reports
 
 - Orders are searchable by bill, customer and phone, and filterable by date.
+- **WhatsApp** sends the order details as text; **Send PDF** shares the bill without a message.
 - Pending payments can be marked paid from the order list.
 - Export selected day or all sales to a genuine `.xlsx` workbook with **Orders**, **Items**, and **Daily Summary** sheets.
 - The daily summary separates paid cash, paid UPI and pending amounts.
