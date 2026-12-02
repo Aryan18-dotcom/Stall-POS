@@ -1,3 +1,4 @@
+
 name: Publish APK to GitHub Releases
 
 on:
@@ -14,23 +15,40 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools"
+
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: "8.9"
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
+
       - name: Prepare APK
         run: cp app/build/outputs/apk/debug/app-debug.apk Nanis-Rasoi-POS.apk
+
       - name: Create GitHub Release and attach APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ inputs.tag }}" Nanis-Rasoi-POS.apk --title "Nani's Rasoi POS ${{ inputs.tag }}" --notes "Install the APK on your Android phone. This is a debug-signed APK built by GitHub Actions."
+        run: |
+          gh release create "${{ inputs.tag }}" Nanis-Rasoi-POS.apk \
+            --title "Nani's Rasoi POS ${{ inputs.tag }}" \
+            --notes "Install the APK on your Android phone. This is a debug-signed APK built by GitHub Actions."
