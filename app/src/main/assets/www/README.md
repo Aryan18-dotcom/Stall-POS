@@ -35,8 +35,8 @@ Then visit `http://localhost:8080`.
 - Use **Back to POS** before continuing to return to the cart and correct the selected items.
 - For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
 - The order is saved before sharing. Cash checkout lets you select the payment status; UPI status is confirmed in the QR step.
-- On Android, **Ebill + Caption** in Bill ready and **Send PDF + Caption** in Orders pass the PDF and message together in one share intent and try to open a direct chat for the entered number, including unsaved numbers. They use WhatsApp's undocumented `jid` intent extra, so behavior may vary by WhatsApp version. WhatsApp may ignore or separate text captions on PDF documents; Android intents cannot guarantee that WhatsApp combines them. If direct routing is unavailable, the fallback chooser keeps both in the same share request. Use **Send Greetings** only when you intentionally want a separate text message.
-- Bill ready and Orders use the same **Send PDF + Caption** action. WhatsApp may omit text captions on PDFs.
+- On Android, **Ebill + Caption** in Bill ready and **Send PDF + Caption** in Orders send the prefilled greeting first. After sending it in WhatsApp, return to the app and tap **Continue: Send PDF** to send the PDF as a separate message. This avoids relying on WhatsApp's inconsistent PDF-caption handling. Direct routing uses WhatsApp's undocumented `jid` intent extra, so behavior may vary by version.
+- **Send Greetings** sends only the order details as text; **Send EBill** sends only the PDF.
 
 In a standard browser/PWA, direct WhatsApp routing with a file is unavailable: the WhatsApp action opens a text-only order chat, while PDF sharing uses the browser share sheet or downloads the file.
 
@@ -44,7 +44,7 @@ In a standard browser/PWA, direct WhatsApp routing with a file is unavailable: t
 
 - Orders are searchable by bill, customer and phone, and filterable by date.
 - Orders can be edited or deleted; deleting an order restores its tracked stock.
-- **Send PDF + Caption** sends the bill and attempts its caption, using the same action as the Bill ready dialog.
+- **Send PDF + Caption** sends the greeting and PDF as separate WhatsApp messages in two steps, using the same flow as the Bill ready dialog.
 - Export selected day or all sales to a genuine `.xlsx` workbook with **Orders**, **Items**, and **Daily Summary** sheets.
 - Android opens a system picker to choose where to save exported files. Browsers use a save picker when available, otherwise the browser's normal download behavior.
 - The daily summary separates paid cash, paid UPI and pending amounts.

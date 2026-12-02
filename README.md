@@ -4,9 +4,9 @@ Offline-first stall POS packaged as an Android app. The app keeps the existing H
 
 ## WhatsApp and PDF sharing
 
-On Android, the Bill ready **Ebill + Caption** and Orders **Send PDF + Caption** actions pass the PDF and message together in one share intent and try to open a direct chat for the entered number—including unsaved numbers. This uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across WhatsApp versions. WhatsApp may ignore or separate text captions on PDF documents; Android intents cannot guarantee WhatsApp will combine them into one message. If direct routing is unavailable, the fallback chooser keeps the PDF and message in the same share request rather than opening a separate text chat.
+On Android, the Bill ready **Ebill + Caption** and Orders **Send PDF + Caption** actions send the prefilled greeting first, then ask you to return to the app and continue to send the PDF as a separate WhatsApp message. This avoids relying on WhatsApp's inconsistent PDF-caption handling. Direct routing uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across versions.
 
-The Bill ready dialog and Orders page use the same **Send PDF + Caption** action. Orders also supports editing and deleting saved orders. Excel exports open Android's save-location picker; standard browsers use their file-save picker when available, otherwise the browser download behavior.
+The Bill ready dialog and Orders page use this same two-step sharing flow. Orders also supports editing and deleting saved orders. Excel exports open Android's save-location picker; standard browsers use their file-save picker when available, otherwise the browser download behavior.
 
 ## Build APK from your phone using GitHub Actions
 
