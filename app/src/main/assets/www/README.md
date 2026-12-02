@@ -1,0 +1,85 @@
+# Nani's Rasoi — Stall POS
+
+A lightweight, installable, offline-first point-of-sale app designed for a single-device food stall. It uses plain HTML/CSS/JavaScript, IndexedDB, a locally bundled QR encoder, and a custom lightweight XLSX/PDF generator. No server, account, payment gateway, or external API is required for day-to-day billing.
+
+## Start on Windows (recommended)
+
+1. Extract the ZIP to a folder, for example `D:\Nanis-Rasoi-POS`.
+2. Double-click `run-windows.bat`.
+3. The app opens at `http://localhost:8080`.
+4. Use Chrome or Edge. In the browser menu, choose **Install app** / **Install Nani's Rasoi POS** to add it to your desktop.
+
+Do not open `index.html` directly using `file://`. IndexedDB and offline PWA features require localhost or HTTPS.
+
+Alternative, from PowerShell in this folder:
+
+```powershell
+py -m http.server 8080
+```
+
+Then visit `http://localhost:8080`.
+
+## First-time setup
+
+1. Open **Setup**.
+2. Set your brand name, UPI ID, UPI payee name, contact, address, bill prefix and colors.
+3. Add/edit your actual ladoo products, unit and selling price. The sample products are editable starter examples—replace them with your real menu/prices before selling.
+4. Save settings.
+5. Test a small order and verify the QR shows the correct payee and amount. Do not use a real payment until the UPI ID is verified.
+
+## Checkout
+
+- Tap products to add them to the cart; adjust quantities.
+- Enter a discount or directly adjust the final payable amount.
+- Enter customer name and mobile number.
+- Select Cash or UPI QR.
+- For UPI, scan the QR and **verify the payment in your UPI app/bank** before pressing Payment confirmed. The app cannot independently verify bank payments.
+- The order is saved before sharing. Generate/open the PDF, share it, or open WhatsApp with the customer and a prefilled message.
+
+WhatsApp's `wa.me` link does not allow a website to silently attach a local PDF. Use **Share PDF** (native file share on supported browsers) or download the PDF and attach it in WhatsApp. The customer may need to be selected in the share sheet.
+
+## Orders and reports
+
+- Orders are searchable by bill, customer and phone, and filterable by date.
+- Pending payments can be marked paid from the order list.
+- Export selected day or all sales to a genuine `.xlsx` workbook with **Orders**, **Items**, and **Daily Summary** sheets.
+- The daily summary separates paid cash, paid UPI and pending amounts.
+- Customer list includes purchase count and history.
+
+## Backups and data location
+
+All configuration, products, orders and customers are saved in IndexedDB in the browser on this device. This makes checkout fast and usable offline, but **it is not cloud sync**. Data will not automatically appear on another device or browser profile, and clearing browser site data may erase it.
+
+At the end of each day:
+
+1. Click **Download full backup** in Setup and keep the JSON file safely.
+2. Export the day's Excel report.
+3. Keep the same device and browser profile for the entire stall.
+
+The Restore backup option replaces the current local records with the backup's records.
+
+## Hosting
+
+This is a static website/PWA. It can be deployed to Vercel, Netlify, or any static HTTPS host by uploading the project folder. `vercel.json` includes basic security headers. If hosted, the local database remains tied to that exact site origin and browser/device; hosting does not create a shared cloud database.
+
+## Files
+
+- `index.html` — app entry
+- `app.js` — POS, IndexedDB, QR, PDF and Excel logic
+- `styles.css` — responsive interface
+- `vendor/qr-bundle.js` — bundled QR encoder
+- `sw.js` — offline cache
+- `manifest.json` — installable PWA metadata
+- `run-windows.bat` — local Windows launcher
+
+## Privacy and operational notes
+
+- Customer names and phone numbers remain in the local browser database unless you export/share them.
+- Keep the device locked when not attending the stall.
+- QR is a UPI payment intent only; it is not proof of payment.
+- The generated bill is a simple customer receipt, not a GST-compliant tax invoice. Add applicable GST registration/tax details and obtain professional guidance if you need tax invoices.
+- This version is optimized for one operator/device. For multiple counters, staff accounts, central backups or cross-device history, add a secured backend and authentication in a later version.
+
+## Third-party notice
+
+The QR encoder source in `vendor/` is based on Kazuhiko Arase's QR Code implementation, distributed under the MIT license. See `THIRD-PARTY-NOTICES.txt`.

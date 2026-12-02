@@ -1,0 +1,8 @@
+{
+  "name": "nanis-rasoi-stall-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first POS for Nani's Rasoi food stalls",
+  "scripts": {"serve": "py -m http.server 8080"},
+  "license": "MIT"
+}
