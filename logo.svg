@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Nani&#39;s Rasoi Emblem">
+  <circle cx="60" cy="60" r="56" fill="#f5f0e6" stroke="#40352d" stroke-width="2.2" />
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#b87555" stroke-width="1.2" stroke-dasharray="2.2 3.2" />
+
+  
+  <circle cx="60" cy="10" r="2" fill="#b87555" />
+  <circle cx="60" cy="110" r="2" fill="#b87555" />
+  <circle cx="10" cy="60" r="2" fill="#b87555" />
+  <circle cx="110" cy="60" r="2" fill="#b87555" />
+
+  
+  <path d="M60 30 C55.5 25.5, 55.5 19, 60 15.5 C64.5 19, 64.5 25.5, 60 30 Z" fill="#b87555" />
+  <path d="M58 31 C51.5 30, 48 25.5, 50 21 C54.5 21, 58 25.5, 58 31 Z" fill="#d89848" />
+  <path d="M62 31 C68.5 30, 72 25.5, 70 21 C65.5 21, 62 25.5, 62 31 Z" fill="#d89848" />
+
+  
+  <circle cx="48.5" cy="60.5" r="10.5" fill="#cc883e" stroke="#40352d" stroke-width="1.7" />
+  <path d="M44 56.5 A5.5 5.5 0 0 1 51.5 55" fill="none" stroke="#f5f0e6" stroke-width="1.25" stroke-linecap="round" />
+
+  <circle cx="71.5" cy="60.5" r="10.5" fill="#cc883e" stroke="#40352d" stroke-width="1.7" />
+  <path d="M67 56.5 A5.5 5.5 0 0 1 74.5 55" fill="none" stroke="#f5f0e6" stroke-width="1.25" stroke-linecap="round" />
+
+  <circle cx="60" cy="43" r="10.5" fill="#d89848" stroke="#40352d" stroke-width="1.7" />
+  <path d="M55.5 39 A5.5 5.5 0 0 1 63 37.5" fill="none" stroke="#f5f0e6" stroke-width="1.25" stroke-linecap="round" />
+  <ellipse cx="60" cy="43" rx="2.2" ry="1.05" transform="rotate(-22 60 43)" fill="#96573b" />
+
+  
+  <path d="M33 66 Q60 62.5 87 66" fill="none" stroke="#40352d" stroke-width="1.2" stroke-opacity="0.45" />
+  <path d="M32 66 C32 82.5, 44 91, 60 91 C76 91, 88 82.5, 88 66 Q60 70 32 66 Z" fill="#b87555" stroke="#40352d" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M37.5 74.5 Q60 78.5 82.5 74.5" fill="none" stroke="#f5f0e6" stroke-width="1.2" stroke-opacity="0.85" stroke-linecap="round" />
+  <path d="M49.5 91 L47 95.5 L73 95.5 L70.5 91 Z" fill="#96573b" stroke="#40352d" stroke-width="1.6" stroke-linejoin="round" />
+</svg>
