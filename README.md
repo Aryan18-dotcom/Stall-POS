@@ -4,9 +4,9 @@ Offline-first stall POS packaged as an Android app. The app keeps the existing H
 
 ## WhatsApp and PDF sharing
 
-On Android, **WhatsApp + PDF** tries to open a direct chat for the entered number—including unsaved numbers—with the PDF attached and order details as the caption. This uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across WhatsApp versions; the recipient still has to confirm sending. If the attachment intent cannot launch, it falls back to the direct text-only order chat.
+On Android, **WhatsApp + PDF** tries to open a direct chat for the entered number—including unsaved numbers—with the PDF attached and order details as the caption. This uses WhatsApp's undocumented `jid` intent extra, so behavior may vary across WhatsApp versions; the recipient still has to confirm sending. WhatsApp may ignore text captions on PDF attachments. Use **Send text** to open the same direct chat with the greeting and order details prefilled as a separate message.
 
-**Send PDF** in Orders uses the same direct routing but sends only the PDF, without a caption. If direct routing is unavailable, Android shows the share chooser. In a standard browser/PWA, WhatsApp direct routing with a file is unavailable; the WhatsApp action opens a text-only order chat, while PDF sharing uses the browser share sheet or downloads the file.
+**Send PDF** in Orders uses the same direct routing but sends only the PDF, without a caption. If direct routing is unavailable, Android shows the share chooser. **Send text** sends only the prefilled order details. In a standard browser/PWA, WhatsApp direct routing with a file is unavailable; use the text action for a direct chat and the browser share sheet or download for the PDF.
 
 ## Build APK from your phone using GitHub Actions
 
