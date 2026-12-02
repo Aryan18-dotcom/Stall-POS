@@ -1,11 +1,31 @@
-plugins { id 'com.android.application' }
+
+plugins {
+    id 'com.android.application'
+}
+
 android {
     namespace 'com.nanisrasoi.stallpos'
     compileSdk 35
-    defaultConfig { applicationId 'com.nanisrasoi.stallpos'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0.0' }
+
+    defaultConfig {
+        applicationId 'com.nanisrasoi.stallpos'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
 }
+
 dependencies {
     implementation 'androidx.webkit:webkit:1.12.1'
     implementation 'androidx.core:core:1.15.0'
     implementation 'androidx.appcompat:appcompat:1.7.0'
+
+    // Align Kotlin standard library versions.
+    // Kotlin 1.8+ includes the JDK7/JDK8 classes in kotlin-stdlib.
+    constraints {
+        implementation('org.jetbrains.kotlin:kotlin-stdlib:1.8.22')
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22')
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22')
+    }
 }
